@@ -1,0 +1,190 @@
+:root {
+    --glass-bg: rgba(20, 20, 20, 0.6);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.2);
+    --input-bg: rgba(0, 0, 0, 0.7);
+    --input-border: rgba(255, 255, 255, 0.3);
+    --primary: #fff;
+    --error: #ff4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+html { scroll-behavior: smooth; }
+
+/* --- 1. RESET BODY BACKGROUND --- */
+body {
+    background: transparent; /* No color here, letting the image show */
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    position: relative;
+}
+
+/* --- 2. THE BACKGROUND IMAGE STYLE --- */
+/* --- 2. THE BACKGROUND IMAGE STYLE (UPDATED) --- */
+#full-bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -999;
+    
+    /* REMOVED brightness filter so original colors show */
+    /* filter: brightness(0.4); */ 
+    
+    /* Optional: If it's too bright for text, try 0.8 instead of removing it completely */
+    /* filter: brightness(0.8); */
+}
+
+/* --- SPOTLIGHT & OVERLAY --- */
+.spotlight-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 100;
+    background: radial-gradient(600px circle at var(--mouse-x,50%) var(--mouse-y,50%), rgba(255,255,255,0.08), transparent 40%);
+}
+
+/* --- REST OF STYLES (Unchanged) --- */
+.content-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; position: relative; z-index: 10; }
+.intro-section { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.intro-section h1 { opacity: 0; transform: translateY(30px); transition: 1s; }
+
+.glass-container {
+    background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: var(--glass-border); border-radius: 24px; padding: 40px; width: 500px; max-width: 90%;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8); margin-bottom: 50px;
+    opacity: 0; transform: translateY(50px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.active { opacity: 1 !important; transform: translateY(0) !important; }
+
+/* Text Animations */
+@keyframes flowGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.flow-text { display: block; margin-bottom: 8px; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flowGradient 3s linear infinite; }
+
+.label-name { background-image: linear-gradient(90deg, #00c6ff, #0072ff, #ff00cc, #00c6ff); }
+.label-phone { background-image: linear-gradient(90deg, #a8ff78, #78ffd6, #11998e, #a8ff78); }
+.label-pan { background-image: linear-gradient(90deg, #ff416c, #ff4b1f, #ff9068, #ff416c); }
+.label-aadhaar { background-image: linear-gradient(90deg, #D4AF37, #C0C0C0, #CD7F32, #D4AF37); }
+.label-email { background-image: linear-gradient(90deg, #00FFFF, #FF00FF, #FFFF00, #00FFFF); }
+.label-pass { background-image: linear-gradient(90deg, #654ea3, #eaafc8, #654ea3); }
+.label-age, .label-date, .label-time { background-image: linear-gradient(90deg, #FF0099, #493240, #00F, #FF0099); }
+.label-occ, .label-gender { background-image: linear-gradient(90deg, red, orange, yellow, green, blue, violet, red); }
+
+.rainbow-title { font-size: 3.5rem; background-image: linear-gradient(90deg, #4facfe, #00f2fe, #a18cd1, #fbc2eb, #4facfe); background-size: 300% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flowGradient 4s linear infinite; }
+header .rainbow-title { font-size: 2.5rem; margin-bottom: 5px; }
+
+header { text-align: center; margin-bottom: 30px; }
+.input-group { margin-bottom: 20px; }
+
+/* Inputs */
+input, select { width: 100%; padding: 14px; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 12px; color: white; outline: none; transition: 0.3s; }
+input:focus { border-color: #555; background: rgba(0,0,0,0.9); box-shadow: 0 0 15px rgba(255,255,255,0.1); }
+select option { background: #000; }
+
+.phone-wrapper { display: flex; gap: 10px; }
+.code-input { width: 30%; text-align: center; }
+#phone { width: 70%; }
+.uppercase { text-transform: uppercase; }
+
+/* Tabs */
+.tab { display: none; animation: fadeIn 0.5s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.tab-title { margin-bottom: 20px; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+
+/* --- PROGRESS BAR --- */
+.progress-container { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 30px; 
+    position: relative; 
+}
+
+.progress-track { 
+    position: absolute; 
+    width: 100%; 
+    height: 2px; 
+    background: rgba(255,255,255,0.1); 
+    top: 50%; 
+    transform: translateY(-50%); 
+    z-index: -1; /* Puts line BEHIND the circles */
+}
+
+.progress-fill { 
+    position: absolute; 
+    height: 2px; 
+    background: white; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    width: 0%; 
+    transition: 0.4s; 
+}
+
+.step {
+    width: 30px; 
+    height: 30px; 
+    
+    /* FIX 1: Solid Black Background to hide the line */
+    background: #000; 
+    
+    border: 1px solid rgba(255,255,255,0.3); 
+    border-radius: 50%; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    font-weight: bold; 
+    z-index: 1; /* Puts circle ON TOP of the line */
+    transition: 0.3s;
+}
+
+.step.active { 
+    border-color: #fff; 
+    box-shadow: 0 0 10px #fff; 
+    background: white; 
+    color: black; 
+}
+
+.step.finish { 
+    border-color: #00e676; 
+    color: #00e676; 
+    
+    /* FIX 2: Solid Black here too (was transparent green) */
+    background: #000; 
+}
+
+.btn-box { display: flex; justify-content: space-between; margin-top: 30px; }
+button { padding: 12px 30px; border-radius: 30px; cursor: pointer; transition: 0.3s; }
+#prevBtn { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; }
+#nextBtn:hover { transform: translateY(-2px); }
+.flow-btn { background-image: linear-gradient(90deg, #ff512f, #dd2476, #ff512f); background-size: 200% auto; color: white; border: none; font-weight: bold; animation: flowGradient 3s linear infinite; box-shadow: 0 0 15px rgba(221, 36, 118, 0.5); }
+
+.error-msg { color: var(--error); font-size: 0.8rem; display: none; margin-top: 5px; }
+input.invalid { border-color: var(--error); }
+input.valid { border-color: #00e676; }
+.glass-options { display: flex; gap: 15px; margin-top: 5px; }
+.glass-options label { background: none; -webkit-text-fill-color: white; color: white; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; text-transform: none; letter-spacing: normal; }
+.row-group { display: flex; gap: 15px; }
+.half { flex: 1; }
+
+input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; opacity: 0.7; transition: 0.3s; }
+/* --- FIX FOR FORM VALIDATION HEADING --- */
+/* Overrides the gradient ONLY for the main title to use Darker Colors */
+/* --- FIX FOR FORM VALIDATION HEADING --- */
+.intro-section .rainbow-title {
+    /* 1. Use Darker Colors (Red, Dark Blue, Purple) so they are visible on light background */
+    background-image: linear-gradient(
+        90deg, 
+        #ff0000, /* Red */
+        #00008b, /* Dark Blue */
+        #800080, /* Purple */
+        #ff0000  /* Back to Red for smooth loop */
+    );
+
+    /* 2. THE KEY FIX: Increase size to 600% */
+    /* This stretches the gradient so one color covers the whole text at a time */
+    background-size: 600% auto; 
+    
+    /* 3. Slower animation */
+    /* Since the background is bigger, we need more time to scroll through it */
+    animation: flowGradient 10s linear infinite;
+}
